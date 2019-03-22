@@ -21,7 +21,6 @@
 
 use std::cmp::min;
 use std::fmt;
-use std::io::Result as IoResult;
 use std::io::{self, Read, Write};
 use std::marker::PhantomData;
 use std::mem::size_of;
@@ -317,7 +316,7 @@ impl<'a> VolatileSlice<'a> {
     /// #     Ok(())
     /// # }
     /// ```
-    pub fn write_to<T: Write>(&self, w: &mut T) -> IoResult<usize> {
+    pub fn write_to<T: Write>(&self, w: &mut T) -> io::Result<usize> {
         w.write(unsafe { self.as_slice() })
     }
 
@@ -343,7 +342,7 @@ impl<'a> VolatileSlice<'a> {
     /// #     Ok(())
     /// # }
     /// ```
-    pub fn write_all_to<T: Write>(&self, w: &mut T) -> IoResult<()> {
+    pub fn write_all_to<T: Write>(&self, w: &mut T) -> io::Result<()> {
         w.write_all(unsafe { self.as_slice() })
     }
 
@@ -370,7 +369,7 @@ impl<'a> VolatileSlice<'a> {
     /// #     Ok(())
     /// # }
     /// ```
-    pub fn read_from<T: Read>(&self, r: &mut T) -> IoResult<usize> {
+    pub fn read_from<T: Read>(&self, r: &mut T) -> io::Result<usize> {
         r.read(unsafe { self.as_mut_slice() })
     }
 
@@ -396,7 +395,7 @@ impl<'a> VolatileSlice<'a> {
     /// #     Ok(())
     /// # }
     /// ```
-    pub fn read_exact_from<T: Read>(&self, r: &mut T) -> IoResult<()> {
+    pub fn read_exact_from<T: Read>(&self, r: &mut T) -> io::Result<()> {
         r.read_exact(unsafe { self.as_mut_slice() })
     }
 
