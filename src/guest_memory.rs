@@ -10,11 +10,11 @@
 
 //! Traits to track and access guest's physical memory.
 //!
-//! To make the abstraction as generic as possible, all the core traits only define methods to
-//! access the address space are defined here, and they never define methods to manage (create,
-//! delete, insert, remove etc) address spaces. By this way, the address space consumers
-//! (virtio device drivers, vhost drivers and boot loaders etc) may be decoupled from the address
-//! space provider (typically a hypervisor).
+//! To make the abstraction as generic as possible, all the core traits defined here only
+//! define methods to access the address space are defined here, and they never define
+//! methods to manage (create, delete, insert, remove etc) address spaces. By this way,
+//! the address space consumers (virtio device drivers, vhost drivers and boot loaders
+//! etc) may be decoupled from the address space provider (typically a hypervisor).
 //!
 //! Traits and Structs
 //! - GuestAddress: represents a guest physical address (GPA).
@@ -123,7 +123,7 @@ pub trait GuestMemoryRegion: Bytes<MemoryRegionAddress, E = Error> {
     /// Get the size of the region.
     fn len(&self) -> GuestAddressValue;
 
-    /// Check wheather the region is empty.
+    /// Check whether the region is empty.
     fn is_empty(&self) -> bool {
         self.len() == 0
     }

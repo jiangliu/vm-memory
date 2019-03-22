@@ -4,8 +4,8 @@
 
 //! Explicit endian types useful for embedding in structs or reinterpreting data.
 //!
-//! Each endian type is guarnteed to have the same size and alignment as a regular unsigned primiive
-//! of the equal size.
+//! Each endian type is guaarnteed to have the same size and alignment as a regular unsigned
+//! primitive of the equal size.
 //!
 //! # Examples
 //!
