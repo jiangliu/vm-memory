@@ -124,7 +124,7 @@ pub trait GuestMemoryRegion: Bytes<MemoryRegionAddress, E = Error> {
 
     /// Check wheather the region is empty.
     fn is_empty(&self) -> bool {
-        self.len() != 0
+        self.len() == 0
     }
 
     /// Get minimum (inclusive) address managed by the region.

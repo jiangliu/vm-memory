@@ -102,7 +102,7 @@ pub trait VolatileMemory {
 
     /// Check whether the region is empty.
     fn is_empty(&self) -> bool {
-        self.len() != 0
+        self.len() == 0
     }
 
     /// Gets a slice of memory at `offset` that is `count` bytes in length and supports volatile
@@ -186,7 +186,7 @@ impl<'a> VolatileSlice<'a> {
 
     /// Check whether the slice is empty.
     pub fn is_empty(&self) -> bool {
-        self.size != 0
+        self.size == 0
     }
 
     /// Creates a copy of this slice with the address increased by `count` bytes, and the size
@@ -808,6 +808,7 @@ mod tests {
         let ref_slice = v_ref.to_slice();
         assert_eq!(v_ref.as_ptr() as usize, ref_slice.as_ptr() as usize);
         assert_eq!(v_ref.len(), ref_slice.len());
+        assert!(!ref_slice.is_empty());
     }
 
     #[test]
@@ -859,6 +860,16 @@ mod tests {
 
         let s = s.get_slice(20, 5).unwrap();
         assert_eq!(s.len(), 5);
+    }
+
+    #[test]
+    fn slice_is_empty() {
+        let a = VecMem::new(100);
+        let s = a.get_slice(0, 27).unwrap();
+        assert!(!s.is_empty());
+
+        let s = a.get_slice(34, 0).unwrap();
+        assert!(s.is_empty());
     }
 
     #[test]
