@@ -98,7 +98,6 @@ pub trait Address:
     fn unchecked_sub(&self, other: Self::V) -> Self;
 }
 
-#[macro_export]
 macro_rules! impl_address_ops {
     ($T:ident, $V:ty) => {
         impl AddressValue for $T {
