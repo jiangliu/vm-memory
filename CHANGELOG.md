@@ -1,5 +1,11 @@
 # Changelog
 
+## \[v0.17.1\]
+
+### Changed
+
+- \[#355](https://github.com/rust-vmm/vm-memory/pull/355)\] fix(doc): un-break docs.rs build
+
 ## \[v0.17.0\]
 
 ### Added
